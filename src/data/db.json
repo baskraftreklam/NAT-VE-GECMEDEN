@@ -1,0 +1,63 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alihan Tellioğlu",
+      "email": "info@armenkul.com",
+      "officeName": "Armenkul Emlak - Merkez Ofis",
+      "city": "Samsun",
+      "phone": "05551234567",
+      "socialInstagram": "https://instagram.com",
+      "socialFacebook": "https://facebook.com",
+      "socialYoutube": "https://youtube.com",
+      "profilePicture": "https://i.pravatar.cc/150?u=1",
+      "role": "superadmin",
+      "subscription": {
+        "plan": "Yıllık Pro",
+        "status": "active",
+        "endDate": "2026-08-25T23:59:59"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Ayşe Demir",
+      "email": "ayse@emlak.com",
+      "officeName": "Demir Gayrimenkul",
+      "city": "Ankara",
+      "phone": "05329876543",
+      "socialInstagram": "https://instagram.com",
+      "profilePicture": "https://i.pravatar.cc/150?u=2",
+      "role": "agent",
+      "subscription": {
+        "plan": "3 Aylık",
+        "status": "active",
+        "endDate": "2025-11-20T23:59:59"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Mehmet Yılmaz",
+      "email": "mehmet@emlak.com",
+      "officeName": "Yılmaz Yatırım",
+      "city": "İzmir",
+      "phone": "05412345678",
+      "socialInstagram": "https://instagram.com",
+      "profilePicture": "https://i.pravatar.cc/150?u=3",
+      "role": "agent",
+      "subscription": {
+        "plan": "Aylık",
+        "status": "expired",
+        "endDate": "2025-08-15T23:59:59"
+      }
+    }
+  ],
+  "properties": [
+    { "id": 1, "ownerId": 1, "isPublished": true, "city": "Samsun", "listingStatus": "Satılık", "propertyType": "Daire", "title": "Denizevleri'nde Denize Sıfır Lüks 3+1", "price": 7500000, "squareMeters": 150, "roomCount": "3+1", "buildingAge": 2, "neighborhood": "Denizevleri", "images": ["https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"], "location": {"lat": 41.328, "lng": 36.275} },
+    { "id": 2, "ownerId": 1, "isPublished": true, "city": "Samsun", "listingStatus": "Kiralık", "propertyType": "Daire", "title": "Mimar Sinan'da Eşyalı 2+1", "price": 25000, "squareMeters": 95, "roomCount": "2+1", "buildingAge": 8, "neighborhood": "Mimar Sinan", "images": ["https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"], "location": {"lat": 41.333, "lng": 36.282} },
+    { "id": 3, "ownerId": 1, "isPublished": true, "city": "Samsun", "listingStatus": "Satılık", "propertyType": "Villa", "title": "Atakent'te Özel Havuzlu Lüks Villa", "price": 18500000, "squareMeters": 320, "roomCount": "5+2", "buildingAge": 1, "neighborhood": "Atakent", "images": ["https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"], "location": {"lat": 41.341, "lng": 36.255} }
+  ],
+  "requests": [
+    { "id": 1724599200000, "status": "Yeni", "name": "Fatma Gündoğdu", "phone": "0533 111 22 33", "listingStatus": "Kiralık", "budget": [22000, 28000], "squareMeters": [90, 110], "roomCount": "2+1", "neighborhood1": "Mimar Sinan", "buildingAge": [0, 10], "publishToPool": true, "agentId": 1, "agentName": "Alihan Tellioğlu", "agentPicture": "https://i.pravatar.cc/150?u=1", "agentPhone": "05551234567", "agentOfficeName": "Armenkul Emlak - Merkez Ofis" }
+  ],
+  "appointments": []
+}

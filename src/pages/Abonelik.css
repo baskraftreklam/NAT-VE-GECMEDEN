@@ -1,0 +1,206 @@
+.subscription-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.subscription-container h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+.subscription-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--box-shadow);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.status-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.status-icon.active {
+    color: #28a745;
+}
+
+.status-icon.expired {
+    color: var(--primary-color);
+}
+
+.plan-name {
+    font-size: 2rem;
+    margin: 0 0 10px 0;
+}
+
+.status-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.status-text.active {
+    color: #28a745;
+}
+.status-text.expired {
+    color: var(--primary-color);
+}
+
+.end-date {
+    color: var(--text-secondary-color);
+    line-height: 1.6;
+}
+
+.subscription-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.action-button.upgrade {
+    background-color: var(--primary-color);
+    color: white;
+}
+.action-button.upgrade:hover {
+    background-color: var(--primary-hover-color);
+}
+
+.action-button.cancel {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary-color);
+}
+.action-button.cancel:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.admin-badge {
+    background-color: #ffc107;
+    color: #343a40;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 0.9rem;
+}
+/* === Abonelik üst-orta toast (tema uyumlu) === */
+.abonelik-toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999; /* her şeyin üstünde */
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--primary-color);
+  background: var(--card-bg);
+  color: var(--primary-color);
+  animation: abonelikToastIn 0.2s ease-out;
+  pointer-events: none; /* tıklamayı engellemez */
+}
+
+.abonelik-toast.error {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+@keyframes abonelikToastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+/* ===== Abonelik kartına şık giriş ve mikro animasyonlar ===== */
+
+/* Kart ilk girişte yumuşak pop-in */
+.subscription-card {
+  animation: sub-pop-in 420ms cubic-bezier(.2,.7,.2,1) both;
+  transform-origin: center;
+}
+@keyframes sub-pop-in {
+  0% { opacity: 0; transform: translateY(8px) scale(.985); }
+  60% { opacity: 1; transform: translateY(0) scale(1.015); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Aktif ikon için hafif nefes/pulse */
+.status-icon.active {
+  position: relative;
+  animation: sub-pulse 1600ms ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(40,167,69,.25));
+}
+@keyframes sub-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(40,167,69,.25)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(40,167,69,.45)); }
+}
+
+/* Süresi dolmuş ikon için hafif fade-in */
+.status-icon.expired {
+  animation: sub-fade 360ms ease-out both;
+}
+@keyframes sub-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Metinlerin sırayla görünmesi */
+.plan-name {
+  animation: sub-text-in 360ms ease-out both;
+  animation-delay: 90ms;
+}
+.status-text {
+  animation: sub-text-in 360ms ease-out both;
+  animation-delay: 140ms;
+}
+.end-date {
+  animation: sub-text-in 360ms ease-out both;
+  animation-delay: 180ms;
+}
+@keyframes sub-text-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Buton mikro etkileşimleri (mevcut renklere dokunmadan) */
+.action-button {
+  transition: transform .15s ease, box-shadow .2s ease;
+  will-change: transform;
+}
+.action-button:hover { transform: translateY(-1px); }
+.action-button:active { transform: translateY(0); }
+.action-button.upgrade:hover {
+  box-shadow: 0 6px 18px rgba(229,62,62,.18);
+}
+
+/* Rendering optimizasyonu (titreşimi azaltır) */
+.subscription-card * {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
